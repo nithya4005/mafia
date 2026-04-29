@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mafia — same device</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="roles.js"></script>
+</head>
+<body>
+  <div class="grain"></div>
+  <main class="shell">
+    <p class="help" style="text-align:center;margin-bottom:1rem;">
+      <a href="index.html" style="color:var(--gold);">← Back</a>
+    </p>
+    <header class="brand">
+      <h1>Mafia</h1>
+      <p class="tagline">Same device — pass the phone</p>
+    </header>
+
+    <section id="screen-setup" class="screen active">
+      <h2>New game</h2>
+      <p class="help">Add everyone playing (minimum 3). Roles are dealt randomly. One device — pass it for secret night actions.</p>
+      <div class="field">
+        <label for="player-input">Player names</label>
+        <div class="row">
+          <input type="text" id="player-input" placeholder="Name" maxlength="32" autocomplete="off" />
+          <button type="button" id="btn-add-player" class="btn secondary">Add</button>
+        </div>
+        <ul id="player-list" class="chips" aria-live="polite"></ul>
+      </div>
+      <div class="field">
+        <label for="mafia-count">Mafia members</label>
+        <input type="number" id="mafia-count" min="1" max="6" value="1" />
+      </div>
+      <button type="button" id="btn-start" class="btn primary">Deal roles & begin</button>
+      <p id="setup-error" class="error" role="alert"></p>
+    </section>
+
+    <section id="screen-reveal" class="screen">
+      <h2>Secret roles</h2>
+      <p class="help">Each player taps their name once to see their role, then passes the device.</p>
+      <div id="reveal-buttons" class="reveal-grid"></div>
+      <div id="reveal-card" class="reveal-card hidden" aria-live="polite">
+        <p class="reveal-you">You are</p>
+        <div id="reveal-portrait-wrap" class="role-portrait hidden">
+          <img id="reveal-portrait-img" class="role-img" src="" alt="" width="220" height="260" />
+        </div>
+        <p id="reveal-role" class="reveal-role"></p>
+        <button type="button" id="btn-hide-role" class="btn secondary">Hide</button>
+      </div>
+      <button type="button" id="btn-reveal-done" class="btn primary">Everyone knows their role — start Night 1</button>
+    </section>
+
+    <section id="screen-night-intro" class="screen">
+      <p class="phase-badge">Night <span id="night-num-intro">1</span></p>
+      <h2>The city sleeps</h2>
+      <p class="narration" id="night-intro-text"></p>
+      <button type="button" id="btn-night-mafia" class="btn primary">Continue — Mafia</button>
+    </section>
+
+    <section id="screen-night-mafia" class="screen">
+      <p class="phase-badge">Night <span id="night-num-mafia">1</span> · Mafia</p>
+      <h2>Pass the device to the Mafia</h2>
+      <p class="narration">Choose who should not see morning.</p>
+      <div class="field">
+        <label for="pick-mafia-kill">Eliminate</label>
+        <select id="pick-mafia-kill"></select>
+      </div>
+      <button type="button" id="btn-mafia-confirm" class="btn primary">Confirm kill</button>
+    </section>
+
+    <section id="screen-night-doctor" class="screen">
+      <p class="phase-badge">Night <span id="night-num-doctor">1</span> · Doctor</p>
+      <h2>Pass the device to the Doctor</h2>
+      <p class="narration">Choose someone to protect tonight (yourself allowed).</p>
+      <div class="field">
+        <label for="pick-doctor-save">Protect</label>
+        <select id="pick-doctor-save"></select>
+      </div>
+      <button type="button" id="btn-doctor-confirm" class="btn primary">Confirm protection</button>
+    </section>
+
+    <section id="screen-night-sheriff" class="screen">
+      <p class="phase-badge">Night <span id="night-num-sheriff">1</span> · Sheriff</p>
+      <h2>Pass the device to the Sheriff</h2>
+      <p class="narration">Investigate one player. The narrator answers truthfully.</p>
+      <div class="field">
+        <label for="pick-sheriff-check">Suspect</label>
+        <select id="pick-sheriff-check"></select>
+      </div>
+      <button type="button" id="btn-sheriff-confirm" class="btn primary">Reveal result</button>
+      <div id="sheriff-result" class="result-banner hidden" aria-live="polite">
+        <p class="result-label">Narrator says</p>
+        <p id="sheriff-result-text" class="result-text"></p>
+      </div>
+      <button type="button" id="btn-sheriff-done" class="btn primary hidden">Dawn breaks</button>
+    </section>
+
+    <section id="screen-day" class="screen">
+      <p class="phase-badge">Day <span id="day-num">1</span></p>
+      <h2>Morning</h2>
+      <div id="day-summary" class="narration block"></div>
+      <p class="help">Discuss as a group. When you agree on a vote to eliminate one player, record it below.</p>
+      <div class="field">
+        <label for="pick-lynch">Eliminate by vote</label>
+        <select id="pick-lynch"></select>
+      </div>
+      <div class="row split">
+        <button type="button" id="btn-skip-lynch" class="btn secondary">No elimination today</button>
+        <button type="button" id="btn-lynch-confirm" class="btn danger">Confirm vote</button>
+      </div>
+    </section>
+
+    <section id="screen-win" class="screen">
+      <h2 id="win-title">Game over</h2>
+      <p id="win-body" class="narration block"></p>
+      <div id="role-roster" class="roster"></div>
+      <button type="button" id="btn-new-game" class="btn primary">New game</button>
+    </section>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>

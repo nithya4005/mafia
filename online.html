@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mafia — online</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="roles.js"></script>
+</head>
+<body>
+  <div class="grain"></div>
+  <main class="shell">
+    <p class="help" style="text-align:center;margin-bottom:0.5rem;">
+      <a href="index.html" style="color:var(--gold);">← Home</a>
+    </p>
+    <header class="brand">
+      <h1>Mafia</h1>
+      <p class="tagline">Online room</p>
+    </header>
+
+    <p id="ol-error" class="error" role="alert"></p>
+
+    <!-- Lobby: not in room -->
+    <section id="ol-join" class="screen active">
+      <h2>Join a room</h2>
+      <div class="field">
+        <label for="ol-name-join">Your name</label>
+        <input type="text" id="ol-name-join" placeholder="Name" maxlength="32" autocomplete="off" />
+      </div>
+      <div class="field">
+        <label for="ol-code">Room code</label>
+        <input type="text" id="ol-code" placeholder="6 letters" maxlength="8" autocomplete="off" style="text-transform:uppercase;" />
+      </div>
+      <button type="button" id="ol-btn-join" class="btn primary">Join room</button>
+      <hr style="border:none;border-top:1px solid var(--border);margin:1.5rem 0;" />
+      <h2>Create a room</h2>
+      <div class="field">
+        <label for="ol-name-create">Your name</label>
+        <input type="text" id="ol-name-create" placeholder="Name" maxlength="32" autocomplete="off" />
+      </div>
+      <div class="field">
+        <label for="ol-mafia-create">Mafia members</label>
+        <input type="number" id="ol-mafia-create" min="1" max="6" value="1" />
+      </div>
+      <button type="button" id="ol-btn-create" class="btn secondary">Create room</button>
+    </section>
+
+    <!-- Lobby: in room -->
+    <section id="ol-lobby" class="screen">
+      <p class="phase-badge">Room <strong id="ol-room-display"></strong></p>
+      <h2>Lobby</h2>
+      <p class="help">Share this link and code so others can join (same site URL you’re on — works online once deployed).</p>
+      <ul id="ol-player-names" class="chips" style="display:block;margin-bottom:1rem;"></ul>
+      <div id="ol-owner-controls" class="field hidden">
+        <label for="ol-mafia-lobby">Mafia count</label>
+        <input type="number" id="ol-mafia-lobby" min="1" max="6" value="1" />
+      </div>
+      <button type="button" id="ol-btn-start" class="btn primary hidden">Deal roles & begin</button>
+      <p id="ol-lobby-hint" class="help">Waiting for the room opener to start…</p>
+    </section>
+
+    <!-- Reveal -->
+    <section id="ol-reveal" class="screen">
+      <h2>Your role</h2>
+      <p class="reveal-you" style="margin:0 0 0.5rem;">You are</p>
+      <div id="ol-role-portrait-wrap" class="role-portrait hidden">
+        <img id="ol-role-portrait-img" class="role-img" src="" alt="" width="220" height="260" />
+      </div>
+      <p class="reveal-role" id="ol-role-text" style="font-size:2rem;margin:1rem 0;"></p>
+      <p class="help">Don’t show your screen. When everyone’s ready, whoever opened the room starts the first night.</p>
+      <button type="button" id="ol-btn-start-night" class="btn primary hidden">Start night 1</button>
+      <p id="ol-reveal-wait" class="help">Waiting for night to start…</p>
+    </section>
+
+    <!-- Mafia night -->
+    <section id="ol-night-mafia" class="screen">
+      <p class="phase-badge">Night <span id="ol-n-n"></span> · Mafia</p>
+      <div id="ol-art-mafia" class="role-art-slot"></div>
+      <div id="ol-mafia-action">
+        <h2>Choose a victim</h2>
+        <div class="field">
+          <label for="ol-pick-kill">Eliminate</label>
+          <select id="ol-pick-kill"></select>
+        </div>
+        <button type="button" id="ol-btn-kill" class="btn primary">Submit</button>
+        <p id="ol-mafia-wait" class="help hidden">Waiting for other mafia…</p>
+      </div>
+      <div id="ol-mafia-waitonly" class="hidden">
+        <h2>Night</h2>
+        <p class="narration">The Mafia is meeting…</p>
+        <p id="ol-mafia-prog" class="help"></p>
+      </div>
+    </section>
+
+    <!-- Doctor -->
+    <section id="ol-night-doctor" class="screen">
+      <p class="phase-badge">Night <span id="ol-d-n"></span> · Doctor</p>
+      <div id="ol-art-doctor" class="role-art-slot"></div>
+      <div id="ol-doc-action">
+        <h2>Protect someone</h2>
+        <div class="field">
+          <label for="ol-pick-save">Protect</label>
+          <select id="ol-pick-save"></select>
+        </div>
+        <button type="button" id="ol-btn-save" class="btn primary">Confirm</button>
+      </div>
+      <div id="ol-doc-wait" class="hidden">
+        <h2>Night</h2>
+        <p class="narration">Shhh…</p>
+      </div>
+    </section>
+
+    <!-- Sheriff -->
+    <section id="ol-night-sheriff" class="screen">
+      <p class="phase-badge">Night <span id="ol-s-n"></span> · Sheriff</p>
+      <div id="ol-art-sheriff" class="role-art-slot"></div>
+      <div id="ol-sher-action">
+        <h2>Investigate</h2>
+        <div class="field">
+          <label for="ol-pick-inv">Suspect</label>
+          <select id="ol-pick-inv"></select>
+        </div>
+        <button type="button" id="ol-btn-inv" class="btn primary">Reveal</button>
+      </div>
+      <div id="ol-sher-result-wrap" class="hidden">
+        <div id="ol-sher-banner" class="result-banner">
+          <p class="result-label">Narrator says</p>
+          <p id="ol-sher-result-text" class="result-text"></p>
+        </div>
+        <button type="button" id="ol-btn-dawn" class="btn primary">Continue to morning</button>
+      </div>
+      <div id="ol-sher-wait" class="hidden">
+        <h2>Night</h2>
+        <p class="narration">The Sheriff is investigating…</p>
+      </div>
+    </section>
+
+    <!-- Day -->
+    <section id="ol-day" class="screen">
+      <p class="phase-badge">Day <span id="ol-day-n"></span></p>
+      <h2>Discussion & vote</h2>
+      <div id="ol-day-summary" class="narration block"></div>
+      <p class="help">Vote once. You can abstain. The person who opened the room can end voting early.</p>
+      <div id="ol-vote-ui" class="field">
+        <label for="ol-pick-vote">Your vote</label>
+        <select id="ol-pick-vote"></select>
+        <button type="button" id="ol-btn-vote" class="btn primary" style="margin-top:0.75rem;">Submit vote</button>
+      </div>
+      <p id="ol-vote-status" class="help"></p>
+      <button type="button" id="ol-btn-close-voting" class="btn secondary hidden" style="margin-top:0.5rem;">End voting & count</button>
+      <p id="ol-voted-done" class="help hidden">Vote locked in.</p>
+    </section>
+
+    <!-- End -->
+    <section id="ol-end" class="screen">
+      <h2 id="ol-win-title">Game over</h2>
+      <p id="ol-win-desc" class="narration block"></p>
+      <div id="ol-roster" class="roster"></div>
+      <p class="help">Refresh the page or open Home to start a new room.</p>
+      <a class="btn secondary" href="index.html" style="display:block;text-align:center;text-decoration:none;">Home</a>
+    </section>
+  </main>
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="online.js"></script>
+</body>
+</html>
